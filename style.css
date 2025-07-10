@@ -1,0 +1,151 @@
+/* Reset & Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to bottom right, #f0f4ff, #e6f0ff);
+  color: #333;
+  min-height: 100vh;
+  padding: 20px;
+}
+/* Layout Container */
+.main-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Weather Card Styles */
+.weather-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 25px 30px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+}
+
+.weather-card h1 {
+  font-size: 2rem;
+    color: #333;
+  margin-bottom: 10px;
+}
+
+.weather-card .subheading {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.input-box {
+  width: 100%;
+  padding: 12px 15px;
+  /* border: 2px solid #b2dfdb; */
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  transition: border-color 0.3s ease;
+  border: 2px solid #d0d7e2;
+}
+
+.input-box:focus {
+  /* border-color: #00796b; */
+  border-color: #007BFF;  
+  outline: none;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  /* background-color: #26a69a; */
+    background-color: #007BFF;
+
+  border: none;
+  color: white;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.location-btn {
+   background-color: #28a745;
+}
+
+.location-btn:hover {
+  background-color: #1e7e34;
+}
+
+/* Toggle Celsius/Fahrenheit */
+.unit-toggle {
+  display: block;
+  margin-top: 15px;
+  font-size: 0.9rem;
+   color: #444;
+}
+
+/* Weather Info Box */
+#weather-result {
+  margin-top: 20px;
+}
+
+.weather-line {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #007BFF;
+}
+
+.error {
+  /* color: #d32f2f;
+  background: #ffebee; */
+    background: #ffeaea;
+  color: #ff4d4f;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+
+/* Tooltip Style */
+.tooltip {
+  position: absolute;
+  /* background: rgba(255, 255, 255, 0.95); */
+    background: #f8f9fa;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  z-index: 999;
+  display: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+body {
+  background: linear-gradient(to bottom right, #eef4ff, #d8e8ff);
+}

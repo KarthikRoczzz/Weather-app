@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="main-container">
+    <!-- Weather Info Box -->
+    <div class="weather-card">
+      <h1>Weather App</h1>
+      <p class="subheading">Get the latest weather updates for your location.</p>
+
+      <input
+        type="text"
+        id="city-input"
+        class="input-box"
+        placeholder="Enter city name..."
+      />
+
+      <button id="search-button" class="btn">Get Weather</button>
+      <button id="location-button" class="btn location-btn">📍 Use My Location</button>
+
+      <label class="unit-toggle">
+        <input type="checkbox" id="unitToggle" />
+        Show in °F
+      </label>
+
+      <div id="error" class="error hidden">
+        <p id="error-message"></p>
+      </div>
+
+      <div id="weather-result" class="hidden">
+        <h2 id="cityName"></h2>
+        <p class="weather-line">
+          <span id="temperatureValue"></span>°<span id="unitLabel">C</span>
+        </p>
+        <p id="weatherDescription"></p>
+        <p>Feels like: <span id="feelsLike"></span>°</p>
+        <p>Humidity: <span id="humidity"></span>%</p>
+        <p>Wind Speed: <span id="windSpeed"></span> m/s</p>
+      </div>
+  </div>
+ 
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
