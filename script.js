@@ -1,4 +1,4 @@
-const API_KEY = '8e666cfcd77386fae22f8da361d24bc3'; // Replace with your real OpenWeather API key
+/*const API_KEY = '8e666cfcd77386fae22f8da361d24bc3'; // Replace with your real OpenWeather API key
 const API_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
 const cityInput = document.getElementById('city-input');
@@ -157,3 +157,4 @@ function clearError() {
   error.classList.add('hidden');
   errorMessage.textContent = '';
 }
+*/
