@@ -1,52 +1,406 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather App</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherPro | Weather Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: #fff;
+      min-height: 100vh;
+      padding: 25px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #60a5fa;
+    }
+
+    .search {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: white;
+      min-width: 180px;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .current {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .temperature {
+      font-size: 55px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .weather-icon {
+      font-size: 75px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .detail {
+      background: #334155;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .forecast {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .day {
+      background: #334155;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .day-icon {
+      font-size: 30px;
+      margin: 10px;
+    }
+
+    #message {
+      margin: 15px 0;
+      color: #fbbf24;
+    }
+
+    .favorites {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 15px; }
+      .search { width: 100%; }
+      input { min-width: 0; flex: 1; }
+      .temperature { font-size: 45px; }
+    }
+  </style>
 </head>
+
 <body>
-  <div class="main-container">
-    <!-- Weather Info Box -->
-    <div class="weather-card">
-      <h1>Weather App</h1>
-      <p class="subheading">Get the latest weather updates for your location.</p>
+  <div class="container">
 
-      <input
-        type="text"
-        id="city-input"
-        class="input-box"
-        placeholder="Enter city name..."
-      />
+    <header>
+      <h1>☀ WeatherPro</h1>
 
-      <button id="search-button" class="btn">Get Weather</button>
-      <button id="location-button" class="btn location-btn">📍 Use My Location</button>
-
-      <label class="unit-toggle">
-        <input type="checkbox" id="unitToggle" />
-        Show in °F
-      </label>
-
-      <div id="error" class="error hidden">
-        <p id="error-message"></p>
+      <div class="search">
+        <input id="cityInput" type="text" placeholder="Enter city name">
+        <button id="searchBtn">Search</button>
       </div>
+    </header>
 
-      <div id="weather-result" class="hidden">
-        <h2 id="cityName"></h2>
-        <p class="weather-line">
-          <span id="temperatureValue"></span>°<span id="unitLabel">C</span>
-        </p>
-        <p id="weatherDescription"></p>
-        <p>Feels like: <span id="feelsLike"></span>°</p>
-        <p>Humidity: <span id="humidity"></span>%</p>
-        <p>Wind Speed: <span id="windSpeed"></span> m/s</p>
-      </div>
-  </div>
- 
+    <div class="actions">
+      <button id="locationBtn">📍 Current Location</button>
+      <button id="unitToggle">Switch to °F</button>
+      <button id="favoriteBtn">☆ Add Favorite</button>
     </div>
+
+    <p id="message">Search for a city to see its weather.</p>
+
+    <section class="card">
+      <div class="current">
+        <div>
+          <h2 id="cityName">Weather Dashboard</h2>
+          <p id="date"></p>
+          <div class="temperature" id="temperature">--°C</div>
+          <h3 id="description">Waiting for weather data</h3>
+          <p>Feels like: <span id="feelsLike">--</span></p>
+        </div>
+        <div class="weather-icon" id="weatherIcon">🌤️</div>
+      </div>
+
+      <div class="details">
+        <div class="detail">💧 Humidity<br><strong id="humidity">--</strong></div>
+        <div class="detail">💨 Wind<br><strong id="wind">--</strong></div>
+        <div class="detail">🌡 Pressure<br><strong id="pressure">--</strong></div>
+        <div class="detail">👁 Visibility<br><strong id="visibility">--</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5-Day Forecast</h2>
+      <div class="forecast" id="forecast">
+        <p>Forecast will appear here.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Favorite Cities</h2>
+      <div class="favorites" id="favorites">
+        <p>No favorite cities yet.</p>
+      </div>
+    </section>
+
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    // Add your OpenWeather API key here for local testing.
+    // Never commit a real API key to a public GitHub repository.
+    const API_KEY = "YOUR_OPENWEATHER_API_KEY";
+
+    let currentUnit = "metric";
+    let lastWeather = null;
+
+    const $ = id => document.getElementById(id);
+
+    $("date").textContent = new Date().toDateString();
+
+    function showMessage(message) {
+      $("message").textContent = message;
+    }
+
+    function getWeatherIcon(condition) {
+      const icons = {
+        Clear: "☀️",
+        Clouds: "☁️",
+        Rain: "🌧️",
+        Drizzle: "🌦️",
+        Thunderstorm: "⛈️",
+        Snow: "❄️",
+        Mist: "🌫️",
+        Haze: "🌫️",
+        Fog: "🌫️"
+      };
+
+      return icons[condition] || "🌤️";
+    }
+
+    async function fetchWeather(city) {
+      if (API_KEY === "YOUR_OPENWEATHER_API_KEY") {
+        showMessage("Add your OpenWeather API key in the script to load live weather.");
+        return;
+      }
+
+      showMessage("Loading weather...");
+
+      try {
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=${currentUnit}`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "City not found");
+        }
+
+        lastWeather = data;
+        displayWeather(data);
+        fetchForecast(data.coord.lat, data.coord.lon);
+        showMessage("Weather updated successfully!");
+      } catch (error) {
+        showMessage(error.message);
+      }
+    }
+
+    function displayWeather(data) {
+      const symbol = currentUnit === "metric" ? "°C" : "°F";
+
+      $("cityName").textContent = `${data.name}, ${data.sys.country}`;
+      $("temperature").textContent = Math.round(data.main.temp) + symbol;
+      $("description").textContent = data.weather[0].description;
+      $("feelsLike").textContent = Math.round(data.main.feels_like) + symbol;
+      $("humidity").textContent = data.main.humidity + "%";
+      $("wind").textContent = data.wind.speed + (currentUnit === "metric" ? " m/s" : " mph");
+      $("pressure").textContent = data.main.pressure + " hPa";
+      $("visibility").textContent = (data.visibility / 1000) + " km";
+      $("weatherIcon").textContent = getWeatherIcon(data.weather[0].main);
+    }
+
+    async function fetchForecast(lat, lon) {
+      try {
+        const url = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=${currentUnit}`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (!response.ok) throw new Error("Forecast unavailable");
+
+        const daily = data.list.filter(item =>
+          item.dt_txt.includes("12:00:00")
+        ).slice(0, 5);
+
+        $("forecast").innerHTML = "";
+
+        daily.forEach(item => {
+          const day = new Date(item.dt_txt).toLocaleDateString("en", {
+            weekday: "short"
+          });
+
+          const card = document.createElement("div");
+          card.className = "day";
+          card.innerHTML = `
+            <strong>${day}</strong>
+            <div class="day-icon">${getWeatherIcon(item.weather[0].main)}</div>
+            <p>${Math.round(item.main.temp)}${currentUnit === "metric" ? "°C" : "°F"}</p>
+            <small>${item.weather[0].description}</small>
+          `;
+
+          $("forecast").appendChild(card);
+        });
+      } catch (error) {
+        $("forecast").textContent = "Unable to load forecast.";
+      }
+    }
+
+    $("searchBtn").addEventListener("click", () => {
+      const city = $("cityInput").value.trim();
+      if (city) fetchWeather(city);
+      else showMessage("Please enter a city name.");
+    });
+
+    $("cityInput").addEventListener("keydown", event => {
+      if (event.key === "Enter") $("searchBtn").click();
+    });
+
+    $("locationBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showMessage("Geolocation is not supported by your browser.");
+        return;
+      }
+
+      showMessage("Finding your location...");
+
+      navigator.geolocation.getCurrentPosition(async position => {
+        const { latitude, longitude } = position.coords;
+
+        try {
+          const url = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=${currentUnit}`;
+
+          const response = await fetch(url);
+          const data = await response.json();
+
+          if (!response.ok) throw new Error(data.message || "Location weather unavailable");
+
+          lastWeather = data;
+          displayWeather(data);
+          fetchForecast(latitude, longitude);
+          showMessage("Location weather loaded!");
+        } catch (error) {
+          showMessage(error.message);
+        }
+      }, () => showMessage("Location permission denied or unavailable."));
+    });
+
+    $("unitToggle").addEventListener("click", () => {
+      currentUnit = currentUnit === "metric" ? "imperial" : "metric";
+      $("unitToggle").textContent = currentUnit === "metric" ? "Switch to °F" : "Switch to °C";
+
+      if (lastWeather) fetchWeather(lastWeather.name);
+    });
+
+    function getFavorites() {
+      return JSON.parse(localStorage.getItem("weatherFavorites") || "[]");
+    }
+
+    function displayFavorites() {
+      const favorites = getFavorites();
+      $("favorites").innerHTML = "";
+
+      if (!favorites.length) {
+        $("favorites").textContent = "No favorite cities yet.";
+        return;
+      }
+
+      favorites.forEach(city => {
+        const button = document.createElement("button");
+        button.textContent = city;
+        button.addEventListener("click", () => fetchWeather(city));
+        $("favorites").appendChild(button);
+      });
+    }
+
+    $("favoriteBtn").addEventListener("click", () => {
+      if (!lastWeather) {
+        showMessage("Search for a city first.");
+        return;
+      }
+
+      const favorites = getFavorites();
+
+      if (!favorites.includes(lastWeather.name)) {
+        favorites.push(lastWeather.name);
+        localStorage.setItem("weatherFavorites", JSON.stringify(favorites));
+        displayFavorites();
+        showMessage("City added to favorites!");
+      } else {
+        showMessage("City is already in favorites.");
+      }
+    });
+
+    displayFavorites();
+  </script>
 </body>
 </html>
